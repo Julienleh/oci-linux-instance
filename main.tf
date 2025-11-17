@@ -47,7 +47,7 @@ resource "oci_core_vcn" "vcn" {
   compartment_id = var.compartment_ocid
   cidr_blocks    = ["10.0.0.0/16"]
   display_name   = "${var.instance_name}-vcn"
-  dns_label      = "vcn${substr(var.instance_name, 0, 6)}"
+  dns_label      = lower(replace(substr("vcn${replace(var.instance_name, "-", "")}", 0, 15), "-", ""))
 }
 
 # Create Internet Gateway
@@ -71,6 +71,7 @@ resource "oci_core_route_table" "rt" {
   }
 }
 
+
 # Create Security List (allow SSH)
 resource "oci_core_security_list" "sl" {
   compartment_id = var.compartment_ocid
@@ -89,6 +90,18 @@ resource "oci_core_security_list" "sl" {
     }
   }
 
+  ingress_security_rules {
+    protocol    = "6" # TCP
+    source      = "0.0.0.0/0"
+    source_type = "CIDR_BLOCK"
+    description = "VNC Remote Desktop"
+
+    tcp_options {
+      min = 5901
+      max = 5901
+    }
+  }
+
   egress_security_rules {
     protocol         = "all"
     destination      = "0.0.0.0/0"
@@ -103,7 +116,7 @@ resource "oci_core_subnet" "subnet" {
   vcn_id            = oci_core_vcn.vcn.id
   cidr_block        = "10.0.1.0/24"
   display_name      = "${var.instance_name}-subnet"
-  dns_label         = "subnet${substr(var.instance_name, 0, 6)}"
+  dns_label         = lower(replace(substr("subnet${replace(var.instance_name, "-", "")}", 0, 15), "-", ""))
   security_list_ids = [oci_core_security_list.sl.id]
   route_table_id    = oci_core_route_table.rt.id
 }
@@ -140,6 +153,9 @@ resource "oci_core_instance" "instance" {
 
   metadata = {
     ssh_authorized_keys = var.ssh_public_key
+    user_data = base64encode(templatefile("${path.module}/cloud-init.yaml", {
+      vnc_password = var.vnc_password
+    }))
   }
 
   preserve_boot_volume = false

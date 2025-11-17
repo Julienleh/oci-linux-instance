@@ -58,3 +58,9 @@ variable "ssh_public_key" {
   type        = string
 }
 
+variable "vnc_password" {
+  description = "Password for VNC remote desktop access (8 characters minimum)"
+  type        = string
+  sensitive   = true
+}
+

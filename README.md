@@ -68,6 +68,8 @@ oci --version
 
 1. In OCI Console, go to **Identity → Compartments**
 2. Find or create a compartment for your resources
+   - For nested compartments (e.g., `Julien_Lehmann / Linux-Desktop`), navigate to the parent compartment first, then select the target compartment
+   - You need the OCID of the **target compartment** (e.g., `Linux-Desktop`), not the parent
 3. Copy the OCID (it starts with `ocid1.compartment.oc1..`)
 
 ### Step 4: Install Terraform

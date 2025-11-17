@@ -23,3 +23,13 @@ output "vcn_id" {
   value       = oci_core_vcn.vcn.id
 }
 
+output "vnc_connection" {
+  description = "VNC connection information for remote desktop"
+  value       = "Connect to ${data.oci_core_vnic.instance_vnic.public_ip_address}:5901 using a VNC client"
+}
+
+output "vnc_instructions" {
+  description = "Instructions for connecting via VNC"
+  value       = "Use a VNC client (like RealVNC, TightVNC, or macOS Screen Sharing) to connect to ${data.oci_core_vnic.instance_vnic.public_ip_address}:5901 with the VNC password you set"
+}
+

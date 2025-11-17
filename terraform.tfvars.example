@@ -6,6 +6,9 @@ user_ocid        = "ocid1.user.oc1..xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 fingerprint      = "xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx"
 private_key_path = "~/.oci/oci_api_key.pem"
 region           = "us-ashburn-1"
+# OCID of the compartment where resources will be created
+# For nested compartments (e.g., Julien_Lehmann / Linux-Desktop), use the OCID of the target compartment (Linux-Desktop)
+# Find it in OCI Console: Identity → Compartments → Julien_Lehmann → Linux-Desktop → Copy OCID
 compartment_ocid = "ocid1.compartment.oc1..xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
 instance_name = "my-linux-instance"
@@ -17,4 +20,8 @@ memory_in_gbs  = 16
 
 # Your SSH public key (usually found in ~/.ssh/id_rsa.pub or ~/.ssh/id_ed25519.pub)
 ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC... your-email@example.com"
+
+# VNC password for remote desktop access (minimum 8 characters)
+# This will be used to access the Linux desktop GUI remotely
+vnc_password = "YourSecurePassword123"
 
